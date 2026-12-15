@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20cm" height="9.5cm" viewBox="0 0 2362 1122">
+  <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff7a59"/><stop offset="1" stop-color="#c2185b"/></linearGradient></defs>
+  <g transform="translate(590,0)" text-anchor="middle">
+    <circle cx="0" cy="380" r="210" fill="url(#g)"/>
+    <path d="M0 470 C-120 380 -150 300 -80 260 C-40 240 -10 260 0 290 C10 260 40 240 80 260 C150 300 120 380 0 470Z" fill="#fff"/>
+    <text x="0" y="760" font-family="Lobster Two" font-weight="700" font-style="italic" font-size="150" fill="#c2185b">Bom dia</text>
+    <text x="0" y="880" font-family="Montserrat" font-weight="700" font-size="64" letter-spacing="10" fill="#333">COM CAFÉ</text>
+  </g>
+  <g transform="translate(1771,0)" text-anchor="middle">
+    <text x="0" y="560" font-family="Dancing Script" font-weight="700" font-size="170" fill="#ff7a59">Luanna</text>
+  </g>
+</svg>
