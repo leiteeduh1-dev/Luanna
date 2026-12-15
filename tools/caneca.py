@@ -104,7 +104,8 @@ def mockup(arte: Image.Image, destino, frente_centro: float = 0.25, alca: str = 
     corpo = np.ones((bh, bw, 3), np.float32) * 0.985
     oy = (bh - faixa_h) // 2
     al = tira[..., 3:4]
-    corpo[oy:oy + faixa_h] = corpo[oy:oy + faixa_h] * (1 - al) + tira[..., :3] * al
+    # tinta de sublimação: multiplica sobre o branco da caneca (fundo branco da arte some)
+    corpo[oy:oy + faixa_h] = corpo[oy:oy + faixa_h] * ((1 - al) + tira[..., :3] * al)
     # sombreamento cilíndrico + brilho especular
     luz = 0.62 + 0.38 * np.cos(theta + 0.35)
     brilho = 0.35 * np.exp(-((t + 0.42) ** 2) / 0.006)
