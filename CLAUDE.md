@@ -18,7 +18,7 @@ deve sair com qualidade de produção, pronto para imprimir (sublimação).
 1. Criar a arte em **SVG** (vetorial) em `artes/<nome>.svg`, viewBox `0 0 2480 1122`.
 2. Exportar: `python3 tools/caneca.py artes/<nome>.svg [--formato 325ml] [--espelhar]`
 3. Conferir o mockup (`saida/<nome>/<nome>_mockup.png`) antes de entregar.
-4. Entregar ao cliente: PNG 300 DPI + PDF + mockup.
+4. Entregar **cada PNG direto no chat** (300 DPI, fundo branco), um arquivo por arte — não mandar só ZIP/PDF. PDF e mockup são extras.
 
 ## Ferramentas instaladas
 Reinstalar num ambiente novo: `bash tools/instalar.sh`.
