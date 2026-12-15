@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="20cm" height="9.5cm" viewBox="0 0 2362 1122">
+<svg xmlns="http://www.w3.org/2000/svg" width="21cm" height="9.5cm" viewBox="0 0 2480 1122">
   <!-- FRENTE: nome -->
-  <text x="201.0" y="661.5" font-family="Sacramento" font-size="286" fill="#1a1a1a"
+  <text x="230.5" y="661.5" font-family="Sacramento" font-size="286" fill="#1a1a1a"
         stroke="#1a1a1a" stroke-width="1.6" stroke-linejoin="round">Flávia</text>
   <!-- VERSO: frase -->
   <g fill="#1a1a1a" font-family="Inter" font-weight="400" text-anchor="middle">
-    <text x="1771.5" y="455" font-size="52">O que você faz importa.</text>
-    <text x="1771.5" y="550" font-size="63">Quem você é, ainda mais.</text>
+    <text x="1860.0" y="455" font-size="52">O que você faz importa.</text>
+    <text x="1860.0" y="550" font-size="63">Quem você é, ainda mais.</text>
   </g>
-  <path d="M0,26 C-6,20 -38,0 -38,-22 C-38,-38 -26,-46 -15,-46 C-6,-46 -1,-40 0,-34 C1,-40 6,-46 15,-46 C26,-46 38,-38 38,-22 C38,0 6,20 0,26 Z" transform="translate(1771.5,668) scale(1.05)" fill="none"
+  <path d="M0,26 C-6,20 -38,0 -38,-22 C-38,-38 -26,-46 -15,-46 C-6,-46 -1,-40 0,-34 C1,-40 6,-46 15,-46 C26,-46 38,-38 38,-22 C38,0 6,20 0,26 Z" transform="translate(1860.0,668) scale(1.05)" fill="none"
         stroke="#1a1a1a" stroke-width="3.4" stroke-linejoin="round"/>
 </svg>

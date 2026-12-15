@@ -18,7 +18,7 @@ NOMES = [
     "Benedito", "Jucilene",
 ]
 
-W, H = 2362, 1122            # 20 x 9,5 cm @ 300 DPI
+W, H = 2480, 1122            # 21 x 9,5 cm @ 300 DPI
 FRENTE_X, VERSO_X = W / 4, 3 * W / 4
 LARG_MAX = 780               # largura máx. do nome (px) -> ~6,6 cm, longe da emenda e da alça
 TAM_NOME = 320               # tamanho base do nome
@@ -45,7 +45,7 @@ def svg_caneca(nome):
     coracao = ("M0,26 C-6,20 -38,0 -38,-22 C-38,-38 -26,-46 -15,-46 C-6,-46 -1,-40 0,-34 "
                "C1,-40 6,-46 15,-46 C26,-46 38,-38 38,-22 C38,0 6,20 0,26 Z")
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="20cm" height="9.5cm" viewBox="0 0 {W} {H}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="21cm" height="9.5cm" viewBox="0 0 {W} {H}">
   <!-- FRENTE: nome -->
   <text x="{nx:.1f}" y="{ny:.1f}" font-family="Sacramento" font-size="{tam}" fill="{COR}"
         stroke="{COR}" stroke-width="1.6" stroke-linejoin="round">{nome}</text>

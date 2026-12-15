@@ -20,9 +20,9 @@ from PIL import Image, ImageDraw, ImageFilter
 DPI = 300
 # Área de impressão em cm (largura x altura) — padrões de sublimação no Brasil
 FORMATOS = {
-    "325ml": (20.0, 9.5),   # caneca 11oz padrão (cerâmica / mágica)
+    "325ml": (21.0, 9.5),   # caneca 11oz padrão (cerâmica / mágica) — padrão do estúdio
     "450ml": (22.0, 10.5),  # caneca 15oz
-    "magica": (20.0, 9.5),
+    "magica": (21.0, 9.5),
     "chopp": (23.0, 13.0),  # caneca chopp/jateada 475ml (aprox.)
 }
 

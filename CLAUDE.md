@@ -4,7 +4,7 @@ Claude atua aqui como **designer gráfico profissional**. Todo pedido de "arte d
 deve sair com qualidade de produção, pronto para imprimir (sublimação).
 
 ## Padrão técnico (obrigatório)
-- **Área de impressão** (caneca 325ml / 11oz padrão): **20 × 9,5 cm** → 2362 × 1122 px.
+- **Área de impressão** (caneca 325ml / 11oz padrão): **21 × 9,5 cm** → 2480 × 1122 px.
   Outros formatos em `tools/caneca.py` (450ml, mágica, chopp). Perguntar só se o cliente citar outro.
 - **Resolução**: 300 DPI. Cor: RGB/sRGB (sublimação trabalha em RGB).
 - **Margem de segurança**: manter textos/elementos importantes a ≥ 0,5 cm das bordas
@@ -15,7 +15,7 @@ deve sair com qualidade de produção, pronto para imprimir (sublimação).
 - Textos convertidos em curvas no PDF final (o script já faz).
 
 ## Fluxo de trabalho
-1. Criar a arte em **SVG** (vetorial) em `artes/<nome>.svg`, viewBox `0 0 2362 1122`.
+1. Criar a arte em **SVG** (vetorial) em `artes/<nome>.svg`, viewBox `0 0 2480 1122`.
 2. Exportar: `python3 tools/caneca.py artes/<nome>.svg [--formato 325ml] [--espelhar]`
 3. Conferir o mockup (`saida/<nome>/<nome>_mockup.png`) antes de entregar.
 4. Entregar ao cliente: PNG 300 DPI + PDF + mockup.
