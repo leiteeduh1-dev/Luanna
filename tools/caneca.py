@@ -49,12 +49,18 @@ def exportar(svg: Path, formato: str, espelhar: bool):
     img.save(png, dpi=(DPI, DPI))
     if espelhar:
         img.transpose(Image.FLIP_LEFT_RIGHT).save(out / f"{svg.stem}_espelhado.png", dpi=(DPI, DPI))
-    mockup(img, out / f"{svg.stem}_mockup.png")
+    frente = mockup(img, None, 0.25, alca="esquerda")
+    verso = mockup(img, None, 0.75, alca="direita")
+    duo = Image.new("RGB", (frente.width + verso.width - 200, frente.height), (236, 233, 228))
+    duo.paste(verso, (frente.width - 200, 0))
+    duo.paste(frente.crop((0, 0, frente.width - 100, frente.height)), (0, 0))
+    duo.save(out / f"{svg.stem}_mockup.png")
     print(f"OK  {w}x{h}px @ {DPI} DPI ({w_cm}x{h_cm} cm) -> {out}/")
 
 
-def mockup(arte: Image.Image, destino: Path, frente_centro: float = 0.25):
-    """Mockup realista: projeta a faixa num cilindro (alça à direita).
+def mockup(arte: Image.Image, destino, frente_centro: float = 0.25, alca: str = "esquerda"):
+    """Mockup realista: projeta a faixa num cilindro. A alça fica na emenda da arte:
+    frente (0.25) -> alça à esquerda; verso (0.75) -> alça à direita.
 
     frente_centro: posição horizontal (0..1) do arquivo que fica de frente para quem olha.
     """
@@ -63,19 +69,22 @@ def mockup(arte: Image.Image, destino: Path, frente_centro: float = 0.25):
     DIAM_CM, ALT_CM = 8.2, 9.6                    # caneca 325ml real
     bh, top = 760, 190
     bw = int(bh * DIAM_CM / ALT_CM)
-    x0 = (W - bw) // 2 - 70
+    x0 = (W - bw) // 2 + (70 if alca == "esquerda" else -70)
     x1 = x0 + bw
     ry = 34  # achatamento das elipses (perspectiva)
     bg = Image.new("RGB", (W, H), (236, 233, 228))
     # sombra no chão
     sh = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(sh).ellipse((x0 - 30, top + bh - 10, x1 + 190, top + bh + 70), fill=140)
+    ImageDraw.Draw(sh).ellipse((x0 - 120, top + bh - 10, x1 + 120, top + bh + 70), fill=140)
     bg.paste((170, 165, 158), mask=sh.filter(ImageFilter.GaussianBlur(28)))
     d = ImageDraw.Draw(bg)
     # alça
-    d.rounded_rectangle((x1 - 70, top + 130, x1 + 200, top + 560), radius=140,
-                        outline=(225, 225, 225), width=64)
-    d.rounded_rectangle((x1 - 66, top + 134, x1 + 196, top + 556), radius=136,
+    if alca == "esquerda":
+        caixa = (x0 - 200, top + 130, x0 + 70, top + 560)
+    else:
+        caixa = (x1 - 70, top + 130, x1 + 200, top + 560)
+    d.rounded_rectangle(caixa, radius=140, outline=(225, 225, 225), width=64)
+    d.rounded_rectangle((caixa[0] + 4, caixa[1] + 4, caixa[2] - 4, caixa[3] - 4), radius=136,
                         outline=(248, 248, 248), width=50)
 
     # corpo: projeção cilíndrica da arte via numpy
@@ -112,7 +121,9 @@ def mockup(arte: Image.Image, destino: Path, frente_centro: float = 0.25):
     # boca da caneca
     d.ellipse((x0, top - ry, x1, top + ry), fill=(246, 246, 246), outline=(210, 210, 210), width=3)
     d.ellipse((x0 + 16, top - ry + 10, x1 - 16, top + ry - 10), fill=(218, 215, 211))
-    bg.save(destino)
+    if destino:
+        bg.save(destino)
+    return bg
 
 
 if __name__ == "__main__":
