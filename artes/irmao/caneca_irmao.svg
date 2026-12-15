@@ -267,21 +267,19 @@
 </svg></g>
 <line x1="1667.4" y1="150.8" x2="1686.6" y2="127.8" stroke="#3f74b8" stroke-width="11" stroke-linecap="round"/>
 <line x1="1697.4" y1="156.2" x2="1716.6" y2="133.2" stroke="#3f74b8" stroke-width="11" stroke-linecap="round"/>
-<text x="2172" y="185" font-family="Kaushan Script" font-size="90" text-anchor="middle" fill="#0f2240">que você é</text>
-<text x="2172" y="305" font-family="Caveat Brush" font-size="110" text-anchor="middle" fill="#0f2240">Meu amigo</text>
-<text x="2172" y="425" font-family="Caveat Brush" font-size="89" text-anchor="middle" fill="#0f2240">Irmão? não...</text>
-<text x="2067" y="600" font-family="Kaushan Script" font-size="125" text-anchor="middle" fill="#0f2240" transform="rotate(-3 2067 600)">Meu irmão</text>
-<path d="M-260.0,-66.6 L-231.1,-58.4 L-202.2,-69.6 L-173.3,-64.1 L-144.4,-55.1 L-115.6,-52.5 L-86.7,-53.3 L-57.8,-65.2 L-28.9,-60.4 L0.0,-66.8 L28.9,-71.1 L57.8,-62.5 L86.7,-54.3 L115.6,-54.0 L144.4,-57.3 L173.3,-51.6 L202.2,-67.8 L231.1,-70.3 L260.0,-63.6 L269.9,0.0 L260.0,55.5 L231.1,60.3 L202.2,65.4 L173.3,62.3 L144.4,58.0 L115.6,70.5 L86.7,74.0 L57.8,61.3 L28.9,52.2 L0.0,51.2 L-28.9,71.3 L-57.8,51.4 L-86.7,67.4 L-115.6,64.1 L-144.4,57.8 L-173.3,69.4 L-202.2,50.9 L-231.1,53.7 L-260.0,61.3 L-260.9,0.0 Z" fill="#5d93d6" opacity="0.55" transform="translate(2067,720) rotate(-2)"/>
-<text x="2067" y="790" font-family="Caveat Brush" font-size="215" text-anchor="middle" fill="#0f2240">amigo</text>
-<line x1="2331.5" y1="716.9" x2="2346.5" y2="691.0" stroke="#3f74b8" stroke-width="11" stroke-linecap="round"/>
-<line x1="2359.5" y1="709.8" x2="2374.5" y2="683.9" stroke="#3f74b8" stroke-width="11" stroke-linecap="round"/>
-<line x1="2387.5" y1="708.7" x2="2402.5" y2="682.7" stroke="#3f74b8" stroke-width="11" stroke-linecap="round"/>
-<line x1="1731.5" y1="867.6" x2="1746.5" y2="841.6" stroke="#3f74b8" stroke-width="11" stroke-linecap="round"/>
-<line x1="1759.5" y1="874.5" x2="1774.5" y2="848.6" stroke="#3f74b8" stroke-width="11" stroke-linecap="round"/>
-<line x1="1787.5" y1="872.3" x2="1802.5" y2="846.4" stroke="#3f74b8" stroke-width="11" stroke-linecap="round"/>
-<text x="2067" y="915" font-family="Kaushan Script" font-size="95" text-anchor="middle" fill="#0f2240" transform="rotate(-3 2067 915)">Presente de</text>
-<text x="2067" y="1020" font-family="Kaushan Script" font-size="95" text-anchor="middle" fill="#0f2240" transform="rotate(-3 2067 1020)">Deus pra mim</text>
-<g><svg x="2307" y="845" width="70" height="70" viewBox="0 0 128 128"><g>
+<text x="2172" y="170" font-family="Kaushan Script" font-size="85" text-anchor="middle" fill="#0f2240">que você é</text>
+<text x="2172" y="280" font-family="Caveat Brush" font-size="110" text-anchor="middle" fill="#0f2240">Meu amigo</text>
+<text x="2172" y="390" font-family="Caveat Brush" font-size="89" text-anchor="middle" fill="#0f2240">Irmão? não...</text>
+<text x="2067" y="530" font-family="Kaushan Script" font-size="115" text-anchor="middle" fill="#0f2240" transform="rotate(-3 2067 530)">Meu irmão</text>
+<path d="M-240.0,-61.0 L-213.3,-53.6 L-186.7,-63.8 L-160.0,-58.7 L-133.3,-50.5 L-106.7,-48.1 L-80.0,-48.8 L-53.3,-59.7 L-26.7,-55.4 L0.0,-61.2 L26.7,-65.2 L53.3,-57.3 L80.0,-49.8 L106.7,-49.5 L133.3,-52.6 L160.0,-47.3 L186.7,-62.1 L213.3,-64.5 L240.0,-58.3 L249.1,0.0 L240.0,50.9 L213.3,55.3 L186.7,60.0 L160.0,57.1 L133.3,53.1 L106.7,64.7 L80.0,67.8 L53.3,56.2 L26.7,47.8 L0.0,46.9 L-26.7,65.4 L-53.3,47.1 L-80.0,61.8 L-106.7,58.8 L-133.3,53.0 L-160.0,63.6 L-186.7,46.6 L-213.3,49.2 L-240.0,56.2 L-240.8,0.0 Z" fill="#5d93d6" opacity="0.55" transform="translate(2067,640) rotate(-2)"/>
+<text x="2067" y="705" font-family="Caveat Brush" font-size="195" text-anchor="middle" fill="#0f2240">amigo</text>
+<line x1="2321.5" y1="636.9" x2="2336.5" y2="611.0" stroke="#3f74b8" stroke-width="11" stroke-linecap="round"/>
+<line x1="2349.5" y1="629.8" x2="2364.5" y2="603.9" stroke="#3f74b8" stroke-width="11" stroke-linecap="round"/>
+<line x1="2377.5" y1="628.7" x2="2392.5" y2="602.7" stroke="#3f74b8" stroke-width="11" stroke-linecap="round"/>
+<text x="2067" y="830" font-family="Kaushan Script" font-size="57" text-anchor="middle" fill="#0f2240" transform="rotate(-2 2067 830)">Presente de Deus pra mim</text>
+<path d="M-300.0,-100.8 L-266.7,-81.5 L-233.3,-87.6 L-200.0,-81.5 L-166.7,-80.7 L-133.3,-75.7 L-100.0,-70.7 L-66.7,-79.7 L-33.3,-95.7 L0.0,-86.6 L33.3,-96.4 L66.7,-101.9 L100.0,-86.7 L133.3,-78.7 L166.7,-96.4 L200.0,-93.3 L233.3,-90.9 L266.7,-79.3 L300.0,-85.1 L330.4,0.0 L300.0,94.3 L266.7,82.3 L233.3,95.4 L200.0,99.2 L166.7,72.2 L133.3,100.1 L100.0,93.1 L66.7,73.6 L33.3,84.3 L0.0,89.9 L-33.3,99.3 L-66.7,81.7 L-100.0,88.1 L-133.3,98.3 L-166.7,95.6 L-200.0,100.5 L-233.3,84.6 L-266.7,90.8 L-300.0,76.1 L-335.7,0.0 Z" fill="#1f5fae" opacity="0.95" transform="translate(2067,958) rotate(-3)"/>
+<text x="2067" y="1015" font-family="Kaushan Script" font-size="162" text-anchor="middle" fill="#ffffff" transform="rotate(-3 2067 1015)">Fabiano</text>
+<g><svg x="2337" y="870" width="75" height="75" viewBox="0 0 128 128"><g>
 	<g>
 		<path style="fill:#FDD835;" d="M121.59,60.83l-13.93-4.49c-8.91-2.94-14.13-10.15-16.58-19.21L84.95,7.27
 			c-0.16-0.59-0.55-1.38-1.75-1.38c-1.01,0-1.59,0.79-1.75,1.38l-6.13,29.87c-2.46,9.06-7.67,16.27-16.58,19.21l-13.93,4.49
@@ -310,4 +308,6 @@
 		c0.45-1.47,1.58-2.64,3.04-3.13L59.74,28.14z"/>
 </g>
 </svg></g>
+<line x1="1715.5" y1="916.8" x2="1730.5" y2="890.8" stroke="#3f74b8" stroke-width="11" stroke-linecap="round"/>
+<line x1="1743.5" y1="914.7" x2="1758.5" y2="888.7" stroke="#3f74b8" stroke-width="11" stroke-linecap="round"/>
 </svg>
