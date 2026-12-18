@@ -38,10 +38,12 @@ const caminhoRaio = (x1: number, y1: number, x2: number, y2: number, semente: nu
   const len = Math.hypot(dx, dy);
   const nx = -dy / len; // normal
   const ny = dx / len;
+  const amp = Math.min(amplitude, len * 0.06); // zigue-zague proporcional ao tamanho (raio curto não embola)
+  const segs = Math.max(3, Math.min(segmentos, Math.round(len / 45)));
   const pts: string[] = [`${x1},${y1}`];
-  for (let i = 1; i < segmentos; i++) {
-    const t = i / segmentos;
-    const desvio = (random(`raio-${semente}-${i}`) * 2 - 1) * amplitude;
+  for (let i = 1; i < segs; i++) {
+    const t = i / segs;
+    const desvio = (random(`raio-${semente}-${i}`) * 2 - 1) * amp;
     pts.push(`${x1 + dx * t + nx * desvio},${y1 + dy * t + ny * desvio}`);
   }
   pts.push(`${x2},${y2}`);
@@ -61,6 +63,8 @@ export const Teste: React.FC = () => {
   // Passada ligada à distância percorrida (o pé não "patina") e que some ao parar
   const passo = (centroX + LARGURA_BONECO) / 55;
   const forcaPasso = interpolate(frame, [FIM_ENTRADA - 25, FIM_ENTRADA], [1, 0], clamp);
+  // Braços e pernas giram no MESMO sentido (passada, não polichinelo); braços opostos às pernas.
+  // Amplitudes limitadas pra braço não encostar no tronco (repouso a 32°) nem perna cruzar (repouso a 19°).
   const balanco = Math.sin(passo) * forcaPasso;
   const quique = Math.abs(Math.cos(passo)) * 12 * forcaPasso;
 
@@ -77,7 +81,7 @@ export const Teste: React.FC = () => {
     { ...clamp, easing: Easing.inOut(Easing.quad) },
   );
   const tranco = interpolate(frame, [QUADRO_DO_RAIO, QUADRO_DO_RAIO + 6], [1, 0], clamp) * (frame >= QUADRO_DO_RAIO ? 1 : 0);
-  const giroBracoDireito = -balanco * 30 + resp * 3 * (1 - levantar) + GIRO_LEVANTADO * levantar + tranco * 6;
+  const giroBracoDireito = -balanco * 20 * (1 - levantar) + resp * 3 * (1 - levantar) + GIRO_LEVANTADO * levantar + tranco * 6;
 
   // Posição do Boneco na tela
   const topoBoneco = CHAO_Y - PES_NO_SVG - quique;
@@ -92,7 +96,7 @@ export const Teste: React.FC = () => {
 
   // Raio: estica da mão até além da borda direita em 3 quadros, treme, e some
   const raioAtivo = frame >= QUADRO_DO_RAIO && frame < fimRaio;
-  const alcance = interpolate(frame, [QUADRO_DO_RAIO, QUADRO_DO_RAIO + 3], [0.05, 1], clamp);
+  const alcance = interpolate(frame, [QUADRO_DO_RAIO, QUADRO_DO_RAIO + 2], [0.4, 1], clamp);
   const opacidadeRaio = interpolate(frame, [fimRaio - 5, fimRaio], [1, 0], clamp);
   const mira = (ANGULO_MIRA * Math.PI) / 180;
   const distFinal = (width + 150 - maoX) / Math.cos(mira);
@@ -164,13 +168,20 @@ export const Teste: React.FC = () => {
           <Boneco
             height={ALTURA_BONECO}
             cabeca={-resp * 2 + levantar * 4}
-            bracoEsquerdo={balanco * 30 - resp * 3}
+            bracoEsquerdo={-balanco * 20 - resp * 3}
             bracoDireito={giroBracoDireito}
-            pernaEsquerda={-balanco * 22}
-            pernaDireita={balanco * 22}
+            pernaEsquerda={balanco * 16}
+            pernaDireita={balanco * 16}
           />
         </div>
 
+      </AbsoluteFill>
+
+      {/* Flash branco */}
+      {flash && <AbsoluteFill style={{ backgroundColor: "#fff", opacity: 0.92 }} />}
+
+      {/* Raio por cima do flash (senão o flash esconde o disparo), tremendo junto com a cena */}
+      <AbsoluteFill style={{ transform: `translate(${tremorX}px, ${tremorY}px)` }}>
         {/* Raio + brilho da mão */}
         <svg width={width} height={1920} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
           <defs>
@@ -198,9 +209,6 @@ export const Teste: React.FC = () => {
           )}
         </svg>
       </AbsoluteFill>
-
-      {/* Flash branco */}
-      {flash && <AbsoluteFill style={{ backgroundColor: "#fff", opacity: 0.92 }} />}
     </AbsoluteFill>
   );
 };
