@@ -25,6 +25,11 @@ export type BonecoProps = {
   bracoDireito?: number;
   pernaEsquerda?: number;
   pernaDireita?: number;
+  /** 0 = olhos abertos, 1 = fechados (piscada) */
+  piscar?: number;
+  /** deslocamento dos olhos (pra onde ele olha), em unidades do viewBox */
+  olharX?: number;
+  olharY?: number;
   style?: React.CSSProperties;
 };
 
@@ -45,6 +50,9 @@ export const Boneco: React.FC<BonecoProps> = ({
   bracoDireito = 0,
   pernaEsquerda = 0,
   pernaDireita = 0,
+  piscar = 0,
+  olharX = 0,
+  olharY = 0,
   style,
 }) => {
   const linha = {
@@ -96,8 +104,8 @@ export const Boneco: React.FC<BonecoProps> = ({
           stroke="#000"
           strokeWidth={4}
         />
-        <circle cx={CENTRO_CABECA.x - 45} cy={CENTRO_CABECA.y + 5} r={11} fill={cor} />
-        <circle cx={CENTRO_CABECA.x + 45} cy={CENTRO_CABECA.y + 5} r={11} fill={cor} />
+        <ellipse cx={CENTRO_CABECA.x - 45 + olharX} cy={CENTRO_CABECA.y + 5 + olharY} rx={11} ry={11 * (1 - 0.85 * piscar)} fill={cor} />
+        <ellipse cx={CENTRO_CABECA.x + 45 + olharX} cy={CENTRO_CABECA.y + 5 + olharY} rx={11} ry={11 * (1 - 0.85 * piscar)} fill={cor} />
       </g>
     </svg>
   );

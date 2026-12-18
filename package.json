@@ -5,11 +5,12 @@
   "description": "Animações em Remotion (vertical 1080x1920, 30 fps)",
   "scripts": {
     "dev": "remotion studio",
-    "render": "remotion render Boneco out/boneco.mp4",
+    "render": "remotion render Pocone out/pocone.mp4",
     "still": "remotion still Boneco out/boneco.png"
   },
   "dependencies": {
     "@remotion/cli": "4.0.550",
+    "@remotion/fonts": "^4.0.550",
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "remotion": "4.0.550"
