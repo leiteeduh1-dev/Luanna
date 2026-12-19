@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proposta de vídeos mensais</title>
-<meta name="claude:search" content="Proposta comercial animada de produção mensal de vídeos curtos (Reels, TikTok e Status) para uma loja de preço único de R$10. Mostra um celular animado com o vídeo rodando, três pacotes com escolha e cálculo de contrato de 3 meses, formatos fixos de vídeo, calendário de datas do ano e como funciona. Cores rosa-choque e amarelo, estilo etiqueta de preço.">
+<meta name="claude:search" content="Proposta comercial animada de produção mensal de vídeos curtos (Reels, TikTok e Status) para uma loja de preço único de R$10, com apresentadora e divulgação em collab em três perfis do Instagram. Mostra um celular animado com o vídeo rodando, três pacotes com escolha e cálculo de contrato de 3 meses, formatos fixos de vídeo, calendário de datas do ano e como funciona. Cores rosa-choque e amarelo, estilo etiqueta de preço.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
@@ -76,6 +76,21 @@ p{margin:0 0 12px;max-width:62ch}
 .nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;padding:8px 14px;border-radius:999px;background:var(--pale)}
 .nav a:hover,.nav a:focus-visible{background:var(--pink);color:#fff;outline:none}
 
+/* team */
+.team{background:var(--pale)}
+.ppl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.pp{background:var(--bg);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.pp .av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:800 22px/1 "Baloo 2",sans-serif;background:var(--pink);color:#fff;box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--yel)}
+.pp h3{margin-top:8px}
+.pp .h{color:var(--pinkd);font-weight:800}
+.pp .r{font-weight:700}
+.pp p{margin:0;color:var(--soft)}
+.bar{height:12px;border-radius:12px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--pink);border-radius:12px;animation:grow 1.4s ease-out both}
+@keyframes grow{from{width:0}}
+.pp .n{font:800 28px/1 "Baloo 2",sans-serif}
+.pp .n small{font:700 14px "Nunito Sans",sans-serif;color:var(--soft)}
+
 /* plans */
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
 .plan{all:unset;box-sizing:border-box;cursor:pointer;border:2px solid var(--line);border-radius:22px;padding:22px;background:var(--bg);display:flex;flex-direction:column;gap:10px;transition:transform .2s,border-color .2s,box-shadow .2s;position:relative}
@@ -138,7 +153,7 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
 
 @media(max-width:900px){
  .hero .in{grid-template-columns:minmax(0,1fr)}
- .plans,.grid3{grid-template-columns:minmax(0,1fr)}
+ .plans,.grid3,.ppl{grid-template-columns:minmax(0,1fr)}
  .cal{grid-template-columns:repeat(3,minmax(0,1fr))}
  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
  .st::before{display:none}
@@ -164,17 +179,17 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
   <div>
    <span class="kick">Proposta para a Lojinha da Luanna · Poconé</span>
    <h1>Vídeos todo mês para a cidade lembrar: <span>tudo é R$10</span></h1>
-   <p class="lead" style="margin-top:16px">Reels, TikTok e Status do WhatsApp gravados na loja, editados e entregues prontos para postar. Mostrar variedade e novidade toda semana é o que traz gente para dentro da loja.</p>
+   <p class="lead" style="margin-top:16px">Reels, TikTok e Status do WhatsApp gravados na loja, <b>apresentados pela Camila Moreira</b> e postados em collab nos perfis da loja, da assessoria e da apresentadora. Mostrar variedade e novidade toda semana é o que traz gente para dentro da loja.</p>
    <div class="stats">
-    <div><b>2×</b><small>por semana no pacote Padrão</small></div>
-    <div><b>30–45s</b><small>vídeos curtos e verticais</small></div>
-    <div><b>1h</b><small>de gravação por visita</small></div>
+    <div><b>3 perfis</b><small>cada vídeo postado em collab</small></div>
+    <div><b>14,3 mil</b><small>seguidores nos perfis parceiros</small></div>
+    <div><b>566 mil</b><small>visualizações em 30 dias na assessoria</small></div>
    </div>
   </div>
   <div class="stage" aria-label="Exemplo animado de um vídeo da loja num celular">
    <div class="tag"><svg viewBox="0 0 130 170"><path d="M65 0v26" stroke="#fff" stroke-width="3"/><path d="M20 40l45-18 45 18v118a10 10 0 0 1-10 10H30a10 10 0 0 1-10-10z" fill="#ffd400"/><path d="M20 40l45-18 45 18" fill="none" stroke="#e6a800" stroke-width="3"/><circle cx="65" cy="42" r="7" fill="#e6197a"/><text x="65" y="102" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="26" fill="#2a0a1c">tudo</text><text x="65" y="142" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="32" fill="#e6197a">R$10</text></svg></div>
    <div class="chip a">Chegou novidade!</div>
-   <div class="chip b">+ 1,2 mil visualizações</div>
+   <div class="chip b">Apresentação: Camila</div>
    <div class="chip c">Kit com R$50</div>
    <div class="phone">
     <div class="scr">
@@ -203,7 +218,7 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
       <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="#2a0a1c"/></svg>
       <svg viewBox="0 0 24 24"><path d="M14 4l7 7-7 7v-4c-6 0-9 2-11 6 1-7 4-11 11-12z" fill="#2a0a1c"/></svg>
      </div>
-     <div class="who"><b>@lojinhadaluanna</b>Tudo R$10 em Poconé</div>
+     <div class="who"><b>@lojinhadaluanna e mais 2</b>Collab · Tudo R$10 em Poconé</div>
     </div>
    </div>
   </div>
@@ -211,13 +226,22 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
 </header>
 
 <nav class="nav" aria-label="Seções">
- <a href="#pacotes">Pacotes</a><a href="#formatos">Formatos</a><a href="#calendario">Calendário 2027</a><a href="#como">Como funciona</a><a href="#natal">Cortesia de Natal</a>
+ <a href="#divulgacao">Divulgação</a><a href="#pacotes">Pacotes</a><a href="#formatos">Formatos</a><a href="#calendario">Calendário 2027</a><a href="#como">Como funciona</a><a href="#natal">Cortesia de Natal</a>
 </nav>
+
+<section class="band team" id="divulgacao">
+ <div class="in">
+  <h2>Cada vídeo sai em 3 perfis ao mesmo tempo</h2>
+  <p class="lead">Os vídeos são postados em collab no Instagram: o mesmo post aparece no perfil da loja, no da assessoria e no da apresentadora, e soma o público de todos.</p>
+  <div class="ppl" id="ppl"></div>
+  <p class="note">Números dos perfis em dezembro de 2026.</p>
+ </div>
+</section>
 
 <section class="band" id="pacotes">
  <div class="in">
   <h2>Escolha o pacote do mês</h2>
-  <p class="lead">Toque num pacote para ver o valor. O Padrão é o que mais compensa: aparece 2 vezes por semana sem precisar postar todo dia.</p>
+  <p class="lead">Toque num pacote para ver o valor. Todos têm a Camila apresentando. O Padrão é o que mais compensa: 2 vídeos por semana em collab nos 3 perfis.</p>
   <div class="plans" id="plans"></div>
   <div class="calc">
    <label class="sw" for="tri"><input type="checkbox" id="tri" role="switch"> Fechar 3 meses (10% de desconto)</label>
@@ -256,20 +280,25 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
   <svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="112" rx="40" ry="6" fill="#2a0a1c22"/><rect x="18" y="48" width="84" height="60" rx="8" fill="#e6197a"/><rect x="12" y="36" width="96" height="18" rx="6" fill="#ff7ab5"/><rect x="54" y="36" width="12" height="72" fill="#fff"/><path d="M60 36c-16-28-40-12-22 0zM60 36c16-28 40-12 22 0z" fill="#fff"/></svg>
   <div>
    <h2>Um vídeo de Natal por nossa conta</h2>
-   <p>Para a Luanna ver o resultado antes de fechar: <b>"Amigo-secreto resolvido com R$10"</b>, gravado e entregue ainda nesta semana. O pacote mensal começa em janeiro, já com a volta às aulas.</p>
-   <p><b>Ideia extra:</b> um mascote animado da loja abrindo os vídeos ("Chegou novidade na lojinha!"). Ele já vem no pacote Completo.</p>
+   <p>Para a Luanna ver o resultado antes de fechar: <b>"Amigo-secreto resolvido com R$10"</b>, apresentado pela Camila e postado em collab ainda nesta semana. O pacote mensal começa em janeiro, já com a volta às aulas.</p>
+   <p>Quem assistir nos perfis da assessoria e da apresentadora já conhece a loja antes do pacote começar.</p>
   </div>
  </div>
 </section>
 
-<footer>Proposta válida até 31 de janeiro de 2027 · Vídeos verticais para Reels, TikTok e Status</footer>
+<footer>Eduardo Leite | Assessoria (@eduuassessoria) · Apresentação: Camila Moreira (@_ketymihh) · Proposta válida até 31 de janeiro de 2027</footer>
 
 <script>
 {
  const plans=[
-  {id:"basico",n:"Básico",p:400,v:"4 vídeos por mês",d:"1 por semana",f:[["1 visita de gravação",1],["Legenda e texto da postagem",1],["Capas para os vídeos",0],["Stories e Status extras",0],["Vídeo com mascote animado",0],["Relatório de alcance",0]]},
-  {id:"padrao",n:"Padrão",p:700,v:"8 vídeos por mês",d:"2 por semana",best:1,f:[["2 visitas de gravação",1],["Legenda e texto da postagem",1],["Capas para os vídeos",1],["4 Stories e Status extras",1],["Vídeo com mascote animado",0],["Relatório de alcance",0]]},
-  {id:"completo",n:"Completo",p:1100,v:"12 vídeos por mês",d:"3 por semana",f:[["2 visitas de gravação",1],["Legenda e texto da postagem",1],["Capas para os vídeos",1],["10 Stories e Status extras",1],["1 vídeo com mascote animado",1],["Relatório simples de alcance",1]]}
+  {id:"basico",n:"Básico",p:600,v:"4 vídeos por mês",d:"1 por semana",f:[["Camila apresentando os vídeos",1],["1 visita de gravação",1],["Collab nos perfis parceiros em 2 vídeos",1],["Legenda e texto da postagem",1],["Capas para os vídeos",0],["Stories e Status extras",0],["Stories da Camila indicando a loja",0],["Relatório de alcance",0]]},
+  {id:"padrao",n:"Padrão",p:1000,v:"8 vídeos por mês",d:"2 por semana",best:1,f:[["Camila apresentando os vídeos",1],["2 visitas de gravação",1],["Collab nos 3 perfis em todos os vídeos",1],["Legenda e texto da postagem",1],["Capas para os vídeos",1],["4 Stories e Status extras",1],["Stories da Camila indicando a loja",0],["Relatório de alcance",0]]},
+  {id:"completo",n:"Completo",p:1500,v:"12 vídeos por mês",d:"3 por semana",f:[["Camila apresentando os vídeos",1],["2 visitas de gravação",1],["Collab nos 3 perfis em todos os vídeos",1],["Legenda e texto da postagem",1],["Capas para os vídeos",1],["10 Stories e Status extras",1],["2 Stories da Camila indicando a loja",1],["Relatório simples de alcance",1]]}
+ ];
+ const ppl=[
+  ["CM","Camila Moreira","@_ketymihh","Apresentadora e comunicadora",5992,"Apresenta os vídeos na loja e leva a Lojinha para o público dela."],
+  ["EL","Eduardo Leite | Assessoria","@eduuassessoria","Roteiro, gravação, edição e postagem",8391,"566 mil visualizações nos últimos 30 dias com vídeos de marcas de Mato Grosso."],
+  ["R$10","Lojinha da Luanna","Perfil da loja","Recebe todos os vídeos",0,"Cada collab leva quem assiste direto para o perfil e para o WhatsApp da loja."]
  ];
  const fmts=[
   ["15s","Achadinhos de R$10","5 produtos em corte rápido, com o preço na tela."],
@@ -286,14 +315,15 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
  ];
  const steps=[
   ["Até o dia 25","Combinamos juntos os temas e produtos do mês seguinte."],
-  ["Gravação","1 ou 2 manhãs na loja, de 1h a 1h30. A Luanna só aparece se quiser."],
+  ["Gravação","1 ou 2 manhãs na loja, de 1h a 1h30, com a Camila apresentando. A Luanna só aparece se quiser."],
   ["Edição","Cortes, legendas na tela, música e capa no padrão da loja."],
-  ["Entrega","Vídeos prontos no WhatsApp, com legenda e melhor horário para postar."]
+  ["Postagem","Post em collab nos 3 perfis no melhor horário, e cópia de cada vídeo no WhatsApp para o Status."]
  ];
  const brl=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
  let st={plan:"padrao",tri:false};
  const $=i=>document.getElementById(i);
 
+ $("ppl").innerHTML=ppl.map(([i,n,h,r,f,t])=>`<div class="pp"><div class="av">${i}</div><h3>${n}</h3><div class="h">${h}</div><div class="r">${r}</div>${f?`<div class="n">${f.toLocaleString("pt-BR")} <small>seguidores</small></div><div class="bar"><i style="width:${Math.round(f/8391*100)}%"></i></div>`:""}<p>${t}</p></div>`).join("");
  $("fmts").innerHTML=fmts.map(([t,h,p])=>`<div class="card"><span class="t">${t}</span><h3>${h}</h3><p>${p}</p></div>`).join("");
  $("cal").innerHTML=cal.map(([m,t,h],i)=>`<div class="m${h?" hot":""}${i===0?" now":""}"><b>${m}</b><span>${t}</span></div>`).join("");
  $("steps").innerHTML=steps.map(([h,p],i)=>`<div class="st"><i>${i+1}</i><h3>${h}</h3><p>${p}</p></div>`).join("");
