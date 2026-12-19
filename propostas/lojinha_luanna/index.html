@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proposta de vídeos mensais</title>
-<meta name="claude:search" content="Proposta comercial animada de produção mensal de vídeos curtos (Reels, TikTok e Status) para a loja de beleza Meninas Top, de preço único de R$10, com apresentadora e divulgação em collab em três perfis do Instagram. Mostra um celular animado com o vídeo rodando, três pacotes com escolha e cálculo de contrato de 3 meses, formatos fixos de vídeo, calendário de datas do ano e como funciona. Cores roxo, rosa e dourado, com coroa e etiqueta de preço.">
+<meta name="claude:search" content="Proposta comercial animada, com preço especial de inauguração e pagamento em duas partes, de produção mensal de vídeos curtos (Reels, TikTok e Status) para a loja de beleza Meninas Top, de preço único de R$10, com apresentadora e divulgação em collab em três perfis do Instagram. Mostra um celular animado com o vídeo rodando, três pacotes com escolha e cálculo de contrato de 3 meses, formatos fixos de vídeo, calendário de datas do ano e como funciona. Cores roxo, rosa e dourado, com coroa e etiqueta de preço.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Lobster+Two:ital,wght@1,700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
@@ -102,6 +102,12 @@ p{margin:0 0 12px;max-width:62ch}
 .plan .pr{font:800 44px/1 "Baloo 2",sans-serif;color:var(--pinkd)}
 .plan .pr small{font-size:16px;color:var(--soft)}
 .plan .vid{font-weight:800}
+.plan .de{color:var(--soft);font-weight:700;margin-bottom:-6px}
+.promo{display:inline-block;background:var(--pink);color:#fff;font-weight:800;border-radius:999px;padding:4px 14px;margin-bottom:12px;font-size:15px}
+.pay{display:flex;flex-wrap:wrap;gap:10px;flex:1 1 420px}
+.pay div{flex:1 1 120px;background:#fff8;border-radius:16px;padding:10px 14px}
+.pay b{display:block;font:800 24px/1.1 "Baloo 2",sans-serif}
+.pay span{font-size:14px;font-weight:700}
 .plan ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
 .plan li{display:flex;gap:8px;align-items:flex-start}
 .plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
@@ -243,14 +249,16 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
 
 <section class="band" id="pacotes">
  <div class="in">
+  <span class="promo">Preço especial de inauguração</span>
   <h2>Escolha o pacote do mês</h2>
-  <p class="lead">Toque num pacote para ver o valor. Todos têm a Camila apresentando. O Padrão é o que mais compensa: 2 vídeos por semana em collab nos 3 perfis.</p>
+  <p class="lead">Como a loja está abrindo agora, os pacotes saem com desconto e o pagamento é dividido: metade ao fechar e o restante em 30 dias. Toque num pacote para ver o valor. Todos têm a Camila apresentando. O Padrão é o que mais compensa: 2 vídeos por semana em collab nos 3 perfis.</p>
   <div class="plans" id="plans"></div>
   <div class="calc">
    <label class="sw" for="tri"><input type="checkbox" id="tri" role="switch"> Fechar 3 meses (10% de desconto)</label>
    <div class="tot" id="tot"></div>
+   <div class="pay" id="pay"></div>
   </div>
-  <p class="note">Valores sugeridos, podem ser ajustados na conversa.</p>
+  <p class="note">Preço especial de inauguração para fechar até 31 de dezembro de 2026. Em cada mês do pacote vale a mesma forma: metade ao fechar, metade em 30 dias.</p>
  </div>
 </section>
 
@@ -294,9 +302,9 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
 <script>
 {
  const plans=[
-  {id:"basico",n:"Básico",p:600,v:"4 vídeos por mês",d:"1 por semana",f:[["Camila apresentando os vídeos",1],["1 visita de gravação",1],["Collab nos perfis parceiros em 2 vídeos",1],["Legenda e texto da postagem",1],["Capas para os vídeos",0],["Stories e Status extras",0],["Stories da Camila indicando a loja",0],["Relatório de alcance",0]]},
-  {id:"padrao",n:"Padrão",p:1000,v:"8 vídeos por mês",d:"2 por semana",best:1,f:[["Camila apresentando os vídeos",1],["2 visitas de gravação",1],["Collab nos 3 perfis em todos os vídeos",1],["Legenda e texto da postagem",1],["Capas para os vídeos",1],["4 Stories e Status extras",1],["Stories da Camila indicando a loja",0],["Relatório de alcance",0]]},
-  {id:"completo",n:"Completo",p:1500,v:"12 vídeos por mês",d:"3 por semana",f:[["Camila apresentando os vídeos",1],["2 visitas de gravação",1],["Collab nos 3 perfis em todos os vídeos",1],["Legenda e texto da postagem",1],["Capas para os vídeos",1],["10 Stories e Status extras",1],["2 Stories da Camila indicando a loja",1],["Relatório simples de alcance",1]]}
+  {id:"basico",n:"Básico",p:600,q:450,v:"4 vídeos por mês",d:"1 por semana",f:[["Camila apresentando os vídeos",1],["1 visita de gravação",1],["Collab nos perfis parceiros em 2 vídeos",1],["Legenda e texto da postagem",1],["Capas para os vídeos",0],["Stories e Status extras",0],["Stories da Camila indicando a loja",0],["Relatório de alcance",0]]},
+  {id:"padrao",n:"Padrão",p:1000,q:750,v:"8 vídeos por mês",d:"2 por semana",best:1,f:[["Camila apresentando os vídeos",1],["2 visitas de gravação",1],["Collab nos 3 perfis em todos os vídeos",1],["Legenda e texto da postagem",1],["Capas para os vídeos",1],["4 Stories e Status extras",1],["Stories da Camila indicando a loja",0],["Relatório de alcance",0]]},
+  {id:"completo",n:"Completo",p:1500,q:1100,v:"12 vídeos por mês",d:"3 por semana",f:[["Camila apresentando os vídeos",1],["2 visitas de gravação",1],["Collab nos 3 perfis em todos os vídeos",1],["Legenda e texto da postagem",1],["Capas para os vídeos",1],["10 Stories e Status extras",1],["2 Stories da Camila indicando a loja",1],["Relatório simples de alcance",1]]}
  ];
  const ppl=[
   ["CM","Camila Moreira","@_ketymihh","Apresentadora e comunicadora",5992,"Apresenta os vídeos na loja e leva a Meninas Top para o público dela."],
@@ -332,12 +340,12 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
  $("steps").innerHTML=steps.map(([h,p],i)=>`<div class="st"><i>${i+1}</i><h3>${h}</h3><p>${p}</p></div>`).join("");
 
  function render(){
-  $("plans").innerHTML=plans.map(p=>`<button class="plan" type="button" data-id="${p.id}" aria-pressed="${p.id===st.plan}">${p.best?'<span class="best">Mais indicado</span>':""}<h3>${p.n}</h3><div class="pr">${brl(p.p)}<small> /mês</small></div><div class="vid">${p.v} · ${p.d}</div><ul>${p.f.map(([t,on])=>`<li${on?"":' class="off"'}>${t}</li>`).join("")}</ul></button>`).join("");
+  $("plans").innerHTML=plans.map(p=>`<button class="plan" type="button" data-id="${p.id}" aria-pressed="${p.id===st.plan}">${p.best?'<span class="best">Mais indicado</span>':""}<h3>${p.n}</h3><s class="de">De ${brl(p.p)}</s><div class="pr">${brl(p.q)}<small> /mês</small></div><div class="vid">${p.v} · ${p.d}</div><ul>${p.f.map(([t,on])=>`<li${on?"":' class="off"'}>${t}</li>`).join("")}</ul></button>`).join("");
   const p=plans.find(x=>x.id===st.plan);
   $("tri").checked=st.tri;
-  $("tot").innerHTML=st.tri
-   ?`${brl(p.p*3*0.9)} <small>pacote ${p.n} por 3 meses · ${brl(p.p*0.9)} por mês, economia de ${brl(p.p*3*0.1)}</small>`
-   :`${brl(p.p)} <small>pacote ${p.n} · ${p.v}</small>`;
+  const m=Math.round(p.q*(st.tri?0.9:1)),ent=Math.ceil(m/2),rest=m-ent,meses=st.tri?3:1,eco=p.p*meses-m*meses;
+  $("tot").innerHTML=`${brl(m)}<small> por mês · pacote ${p.n}</small>`;
+  $("pay").innerHTML=`<div><b>${brl(ent)}</b><span>de entrada, ao fechar o pacote</span></div><div><b>${brl(rest)}</b><span>restante, em 30 dias</span></div><div><b>${brl(eco)}</b><span>de economia ${st.tri?"nos 3 meses":"no mês"}</span></div>`;
   window.claude?.hot?.snapshot?.(()=>st);
  }
  $("plans").addEventListener("click",e=>{const b=e.target.closest(".plan");if(b){st.plan=b.dataset.id;render();document.querySelector(`.plan[data-id="${st.plan}"]`).focus()}});
