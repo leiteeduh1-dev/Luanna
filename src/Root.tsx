@@ -1,6 +1,7 @@
 import { Composition } from "remotion";
 import { BonecoCena } from "./BonecoCena";
 import { Teste } from "./Teste";
+import { RaioCaneca } from "./RaioCaneca";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -20,6 +21,14 @@ export const RemotionRoot: React.FC = () => {
       height={1920}
       fps={30}
       durationInFrames={300}
+    />
+    <Composition
+      id="RaioCaneca"
+      component={RaioCaneca}
+      width={1080}
+      height={1920}
+      fps={30}
+      durationInFrames={450}
     />
     </>
   );

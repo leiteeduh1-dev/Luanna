@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "remotion studio",
     "render": "remotion render Boneco out/boneco.mp4",
-    "still": "remotion still Boneco out/boneco.png"
+    "still": "remotion still Boneco out/boneco.png",
+    "render:caneca": "remotion render RaioCaneca out/raio_caneca.mp4 --crf=18"
   },
   "dependencies": {
     "@remotion/cli": "4.0.550",

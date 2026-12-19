@@ -32,7 +32,7 @@ const GIRO_LEVANTADO = ANGULO_MIRA - ANGULO_REPOUSO;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 /** Caminho em zigue-zague de (x1,y1) até (x2,y2); muda de forma a cada `semente`. */
-const caminhoRaio = (x1: number, y1: number, x2: number, y2: number, semente: number, segmentos = 14, amplitude = 55) => {
+export const caminhoRaio = (x1: number, y1: number, x2: number, y2: number, semente: number, segmentos = 14, amplitude = 55) => {
   const dx = x2 - x1;
   const dy = y2 - y1;
   const len = Math.hypot(dx, dy);
