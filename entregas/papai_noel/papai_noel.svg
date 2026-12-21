@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1600" width="1000" height="1600">
+<rect width="1000" height="1600" fill="#ffffff"/>
+<defs>
+<linearGradient id="red" x1="0" x2="1"><stop offset="0" stop-color="#b3121b"/><stop offset=".5" stop-color="#e0242c"/><stop offset="1" stop-color="#a50f18"/></linearGradient>
+<radialGradient id="skin" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#ffd9c2"/><stop offset="1" stop-color="#f2b89a"/></radialGradient>
+</defs>
+<!-- pernas -->
+<rect x="390" y="1080" width="100" height="330" rx="30" fill="url(#red)"/>
+<rect x="510" y="1080" width="100" height="330" rx="30" fill="url(#red)"/>
+<!-- botas -->
+<path d="M370 1390 h130 v90 h-170 q-20 0 -15 -25 q10 -40 55 -65z" fill="#1d1d1d"/>
+<path d="M630 1390 h-130 v90 h170 q20 0 15 -25 q-10 -40 -55 -65z" fill="#1d1d1d"/>
+<rect x="372" y="1378" width="128" height="30" rx="12" fill="#f4f4f4"/>
+<rect x="500" y="1378" width="128" height="30" rx="12" fill="#f4f4f4"/>
+<!-- bracos -->
+<path d="M350 640 q-120 60 -170 300 l70 25 q40 -180 130 -240z" fill="url(#red)"/>
+<path d="M650 640 q120 60 170 300 l-70 25 q-40 -180 -130 -240z" fill="url(#red)"/>
+<rect x="165" y="925" width="95" height="38" rx="16" transform="rotate(15 212 944)" fill="#f4f4f4"/>
+<rect x="740" y="925" width="95" height="38" rx="16" transform="rotate(-15 788 944)" fill="#f4f4f4"/>
+<circle cx="205" cy="1010" r="48" fill="#1d1d1d"/>
+<circle cx="795" cy="1010" r="48" fill="#1d1d1d"/>
+<!-- casaco -->
+<path d="M340 620 q160 -50 320 0 q90 220 80 520 h-480 q-10 -300 80 -520z" fill="url(#red)"/>
+<rect x="255" y="1100" width="490" height="55" rx="25" fill="#f4f4f4"/>
+<rect x="485" y="640" width="30" height="460" fill="#f4f4f4"/>
+<!-- cinto -->
+<rect x="268" y="900" width="464" height="70" rx="10" fill="#1d1d1d"/>
+<rect x="450" y="890" width="100" height="90" rx="12" fill="none" stroke="#e9b52f" stroke-width="16"/>
+<!-- barba -->
+<path d="M330 440 q-20 220 70 300 q50 60 100 70 q50 -10 100 -70 q90 -80 70 -300 q-60 120 -170 110 q-110 10 -170 -110z" fill="#fafafa" stroke="#dcdcdc" stroke-width="4"/>
+<!-- rosto -->
+<ellipse cx="500" cy="420" rx="150" ry="165" fill="url(#skin)"/>
+<!-- olhos/sobrancelhas -->
+<path d="M410 365 q35 -30 70 0" fill="none" stroke="#f4f4f4" stroke-width="22" stroke-linecap="round"/>
+<path d="M520 365 q35 -30 70 0" fill="none" stroke="#f4f4f4" stroke-width="22" stroke-linecap="round"/>
+<circle cx="445" cy="405" r="13" fill="#2a2a2a"/><circle cx="555" cy="405" r="13" fill="#2a2a2a"/>
+<circle cx="420" cy="465" r="26" fill="#f39a8c" opacity=".7"/><circle cx="580" cy="465" r="26" fill="#f39a8c" opacity=".7"/>
+<ellipse cx="500" cy="455" rx="32" ry="26" fill="#ef9f8a"/>
+<!-- bigode -->
+<path d="M500 490 q-60 -30 -120 10 q50 40 120 5 q70 35 120 -5 q-60 -40 -120 -10z" fill="#fafafa" stroke="#dcdcdc" stroke-width="4"/>
+<path d="M465 530 q35 25 70 0" fill="none" stroke="#a5453c" stroke-width="10" stroke-linecap="round"/>
+<!-- gorro -->
+<path d="M340 320 q40 -210 210 -200 q150 20 230 170 q20 45 -10 60 q-40 -90 -110 -110 q40 60 30 80z" fill="url(#red)"/>
+<circle cx="770" cy="360" r="48" fill="#fafafa" stroke="#dcdcdc" stroke-width="4"/>
+<rect x="325" y="290" width="350" height="70" rx="35" fill="#fafafa" stroke="#dcdcdc" stroke-width="4"/>
+</svg>
