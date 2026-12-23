@@ -225,7 +225,7 @@ def c9(s,t):
         s.line([(x-24,y-90),(x+50,y-90),(x+50,y+34),(x-24,y+34)],8,WH,1,True); s.line([(x-16,y-80),(x+42,y-80),(x+42,y+24),(x-16,y+24)],2,(.55,.8,1),on,True,True)
         s.bubble(750,500,430,170,['Mãe, Pai…'],(x+36,y-130),1,56,on)
     else:
-        g=ez(t,30.6,31.15)
+        g=ez(t,30.84,30.9)
         chair(s,430); lamp(s,470,300,520,1-g)
         s.fig(425,k=.88,d=1,mood='sad',look=.7,tilt=6,hands=((70,82),(60,88)),**SIT)
         s.circ(800,600,96,WH,1,10)
@@ -312,12 +312,12 @@ def c17(s,t):
         for y0,x1,x2 in((-20,450,605),(26,632,478)): s.line([(x1,r['sh'][1]+y0+30),(x2,r['sh'][1]+y0+44)],31,(0,0,0),ab); s.line([(x1,r['sh'][1]+y0+30),(x2,r['sh'][1]+y0+44)],18,WH,ab)
     s.star(540,r['hip'][1]+(-10 if b>.3 else -50),32,lp(.4,1,b))
 def c18(s,t):
-    s.ground(); u=ez(t,61,63.2)
+    s.ground(); u=ez(t,61,62.8)
     s.line([(790,G),(790,690),(990,690),(990,G)],10); s.glow(890,930,260,WH,.12)
     s.fig(170,k=1.1,kind='dad',d=1,mood='sad',hands=((lp(30,112,ez(t,61.8,62.3)),lp(120,26,ez(t,61.8,62.3))),(-30,120)))
     s.fig(345,k=1.04,kind='mom',d=1,mood='sad',hands=((44,18),(20,28)))
-    x=lp(540,890,u); r=s.fig(x,k=.86,d=1,mood='sad',back=t>61.9,a=1-ez(t,62.5,63.2),**walk(t,5,40))
-    a=1-ez(t,62.5,63.2); bx,by=r['sh']; s.line([(bx-62,by+16),(bx-14,by+16),(bx-14,by+96),(bx-62,by+96)],16,(0,0,0),a,True); s.line([(bx-62,by+16),(bx-14,by+16),(bx-14,by+96),(bx-62,by+96)],9,WH,a,True,True)
+    x=lp(540,890,u); r=s.fig(x,k=.86,d=1,mood='sad',back=t>61.9,a=1-ez(t,62.25,62.7),**walk(t,5,40))
+    a=1-ez(t,62.25,62.7); bx,by=r['sh']; s.line([(bx-62,by+16),(bx-14,by+16),(bx-14,by+96),(bx-62,by+96)],16,(0,0,0),a,True); s.line([(bx-62,by+16),(bx-14,by+16),(bx-14,by+96),(bx-62,by+96)],9,WH,a,True,True)
 def c19(s,t):
     c=s.c; z=lp(1.08,.94,ez(t,63.1,68)); c.translate(540,800); c.scale(z,z); c.translate(-540,-800)
     off=1 if t>66.0 else 0; dim=.32 if off else 1
@@ -373,24 +373,137 @@ CAP=[l.split('|') for l in """0|Sabe qual é o *silêncio*|que mais dói?
 61.0|Porque um dia|ele para de contar…
 62.9|e a casa fica|em *silêncio*.
 67.2|""".split('\n')]
+# ---------- partículas e reforços ----------
+GR=(.7,.7,.7); RED=(1,.3,.35)
+def burst(s,x,y,t0,n=22,v=520,col=(YEL,),g=900,life=1.0,size=9,seed=1,up=.35,kind='dot'):
+    d=s.T-t0
+    if not 0<=d<life: return
+    q=random.Random(seed)
+    for i in range(n):
+        an=q.uniform(0,2*math.pi); sp=q.uniform(.35,1)*v; k=(1-math.exp(-3*d))/3
+        px=x+math.cos(an)*sp*k; py=y+(math.sin(an)-up)*sp*k+g*d*d/2; a=(1-d/life)**.7; z=size*q.uniform(.5,1.2); c=q.choice(col)
+        if kind=='dot': s.circ(px,py,z*(1-.5*d/life),c,a)
+        elif kind=='conf':
+            w=z*1.5*abs(math.cos(d*9+i))+2; s.line([(px-w,py-z*.7),(px+w,py+z*.7)],z,c,a)
+        else: s.line([(px,py),(px-math.cos(an)*z*3,py-math.sin(an)*z*3)],5,c,a)
+def embers(s,x,y,n=14,a=1,w=90,h=260,col=YEL,sp=.45,size=6,seed=2):
+    q=random.Random(seed)
+    for i in range(n):
+        p=(s.T*sp*q.uniform(.7,1.3)+q.random())%1
+        s.circ(x+q.uniform(-w,w)+18*math.sin(s.T*2+i),y-p*h,size*q.uniform(.5,1.1),col,a*math.sin(p*math.pi))
+def hearts(s,x,y,a,n=7):
+    q=random.Random(9)
+    for i in range(n):
+        p=(s.T*.35+q.random())%1; s.heart(x+q.uniform(-230,230)+16*math.sin(s.T*2+i),y-p*330,q.uniform(11,21),RED,a*math.sin(p*math.pi)*.9)
+def marks(s,x,y,t0,t1,d=1):
+    a=ez(s.T,t0,t0+.1)*(1-ez(s.T,t1-.15,t1)); z=1+.18*math.sin(s.T*26)
+    if a>0:
+        for an in(-1.25,-.7,-.15): s.line([(x+d*math.cos(an)*22*z,y+math.sin(an)*22*z),(x+d*math.cos(an)*66*z,y+math.sin(an)*66*z)],10,RED,a)
+def excl(s,x,y,t0):
+    k=cl((s.T-t0)/.16); k=k*(1+.5*(1-k))
+    if k>0: s.text('!',x,y,92*k,YEL,min(1,k))
+def ring(s,x,y,t0,col=WH,R=300,life=.6,w=10):
+    d=(s.T-t0)/life
+    if 0<=d<1: s.circ(x,y,20+R*(1-(1-d)**3),col,(1-d)*.8,w*(1-d)+1)
+BEAT=[(math.pi/2+2*math.pi*m)/6.2 for m in(31,32)]
+def extra(s,t):
+    if t<5: 
+        embers(s,725,1000,10,.35*ez(t,1.2,2),150,330,WH,.12,3)
+    elif t<10.4:
+        u=ez(t,5.1,7); b=1-ez(t,9.1,9.4); embers(s,lp(-60,400,u)+88,880,16,b,60,230)
+        burst(s,488,868,9.2,30,620,kind='dot'); burst(s,488,868,9.2,12,760,kind='ray',g=300,life=.55); marks(s,880,560,8.95,10.2)
+    elif t<14.25:
+        embers(s,300,930,8,.7*(1-ez(t,12.9,13.1)),50,180); burst(s,305,935,13.25,22,480,seed=4)
+        burst(s,860,560,12.95,34,720,(WH,GR,YEL),700,1.3,11,5,.6,'conf')
+    elif t<16.85:
+        burst(s,640,G-8,14.97,30,620,(GR,WH),500,.8,13,6,.5); ring(s,660,G-30,14.97,R=330)
+        for i,x in enumerate((95,245,850,995)): excl(s,x,690+10*math.sin(t*8+i),15.75+i*.08)
+    elif t<20:
+        for k in range(3): burst(s,(700,360,560)[k],(620,560,470)[k],17.2+k*.16,26,680,(YEL,WH,GR),620,1.5,12,10+k,.7,'conf')
+    elif t<21.9: pass
+    elif t<24.05:
+        embers(s,640,830,22,ez(t,22.4,22.9),240,420); burst(s,640,790,22.85,34,720,(YEL,WH),600,1.3,11,20,.6,'conf')
+        for i,(x,y) in enumerate(((190,860),(365,850),(720,850),(890,860))):
+            if math.sin(t*9+i)<-.2 or math.sin(t*9+i)>.9: pass
+            else: s.line([(x-26,y-40),(x-34,y-62)],6,a=.7); s.line([(x+26,y-40),(x+34,y-62)],6,a=.7)
+    elif t<26.25:
+        burst(s,232,880,25.58,26,560,seed=8); ring(s,540,850,25.58,GR,700,.7,8)
+    elif t<28.75:
+        burst(s,620,560,28.02,26,640,(WH,GR),700,.7,12,12); ring(s,620,560,28.02,R=260,life=.4)
+    elif t<29.95:
+        if t<29.3:
+            for k in range(3):
+                p=((t-28.75)*1.8+k/3)%1; c=s.c; c.new_path(); c.arc(560,870,60+p*130,-.7,.7); c.set_source_rgba(.55,.8,1,(1-p)*.8); c.set_line_width(8); c.stroke()
+        burst(s,560,870,29.32,14,380,((.55,.8,1),),500,.6,8,13)
+    elif t<31.2:
+        # janela: os dias passam
+        p=(t-29.95)*1.5; x0,y0,x1,y1=690,820,920,1040; day=.5+.5*math.sin(p*2*math.pi); c=s.c
+        c.save(); c.rectangle(x0,y0,x1-x0,y1-y0); c.set_source_rgb(.10+.35*day,.14+.42*day,.25+.45*day); c.fill_preserve(); c.clip()
+        q=(p*2)%1; s.circ(x0-30+q*290,y1-60-math.sin(q*math.pi)*110,27,YEL if int(p*2)%2==0 else (.93,.93,1)); c.restore()
+        s.line([(x0,y0),(x1,y0),(x1,y1),(x0,y1)],10,close=True); s.line([((x0+x1)/2,y0),((x0+x1)/2,y1)],6); s.line([(x0,(y0+y1)/2),(x1,(y0+y1)/2)],6)
+        if t>30.86: c.rectangle(0,0,W,H); c.set_source_rgba(0,0,0,.45); c.fill()
+    elif t<33.55:
+        for b in BEAT: ring(s,560,905,b,RED,420,.8,12)
+    elif t<36.7: pass
+    elif t<44.3: pass
+    elif t<46: embers(s,540,1080,34,ez(t,44.4,44.8),380,560); hearts(s,540,760,ez(t,44.8,45.2)); burst(s,540,930,44.5,30,700,(YEL,WH),200,1,9,15)
+    elif t<49.05: embers(s,540,950,20,ez(t,48.1,48.5),130,380); burst(s,540,855,48.2,20,460,seed=16)
+    elif t<52.65:
+        for k in range(4): burst(s,800,G-90-k*150,50.42+k*.05,14,560,(WH,GR),900,.9,11,30+k)
+        burst(s,620,820,51.35,34,720,(YEL,WH),300,1.1,10,17); embers(s,600,900,20,ez(t,51.4,51.9),200,420)
+    elif t<55.95:
+        q=random.Random(21); w=1-.8*ez(t,54.7,55.3)
+        for i in range(16):
+            x=1250-((t*q.uniform(420,800)+q.uniform(0,1500))%1500); y=q.uniform(380,1120)+30*math.sin(t*4+i); an=t*6+i
+            s.line([(x,y),(x+16*math.cos(an),y+16*math.sin(an))],8,GR,.75*w)
+        for i in range(18):
+            s.circ(q.uniform(60,1020),q.uniform(200,620),q.uniform(3,6),WH,ez(t,54.2+i*.05,54.6+i*.05)*(.55+.45*math.sin(t*5+i)))
+    elif t<60.95:
+        a=ez(t,59.2,59.7); hearts(s,540,760,a,10); embers(s,540,1080,26,a,330,560); burst(s,540,900,59.25,30,640,(YEL,RED,WH),250,1,9,18)
+    elif t<63.2:
+        o=ez(t,61.05,61.6)*(1-ez(t,62.72,62.98)); an=o*1.75; ex=990-196*math.cos(an); dy=34*math.sin(an)
+        s.line([(990,690),(ex,690-dy),(ex,G+dy*.6),(990,G)],10,(0,0,0),1,True,True); s.line([(990,690),(ex,690-dy),(ex,G+dy*.6),(990,G)],10,close=True); s.circ(lp(990,ex,.84),935,9)
+        burst(s,890,G,62.98,12,300,(GR,),300,.4,8,19)
+    else: embers(s,540,1000,12,.35*(1-ez(t,65.9,66)),260,380,WH,.1,3)
+SHAKE=[(8.95,9),(12.9,6),(14.97,20),(25.58,16),(28.02,6),(34.0,7),(34.6,10),(35.2,13),(50.42,16),(62.98,10)]
+def shake(T):
+    x=y=0
+    for t0,a in SHAKE:
+        d=T-t0
+        if 0<=d<.7: k=a*math.exp(-6*d); x+=k*math.sin(d*61); y+=k*math.cos(d*53)
+    return x,y
+import json,os
+WT=[w[0] for w in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'palavras.json')))]
+CW=[]; _n=0
+for _l in CAP:
+    CW.append(_n); _n+=sum(len(x.replace('*','').split()) for x in _l[1:])
+assert _n==len(WT),(_n,len(WT))
 def caption(s,T):
-    i=max((i for i,l in enumerate(CAP) if float(l[0])<=T+1e-6),default=0); l=CAP[i]
-    t0=float(l[0]); t1=float(CAP[i+1][0]) if i+1<len(CAP) else DUR
-    a=ez(T,t0-.12,t0+.14)*(1-ez(T,t1-.08,t1)); c=s.c; y=1405+(1-ez(T,t0-.1,t0+.2))*12
-    size=66; on=False
+    """legenda palavra por palavra"""
+    i=max((i for i,l in enumerate(CAP) if float(l[0])<=T+.06),default=0); l=CAP[i]
+    t1=float(CAP[i+1][0]) if i+1<len(CAP) else DUR
+    out=1-ez(T,t1-.12,t1-.05); c=s.c; y=1405; n=CW[i]
     c.select_font_face("Montserrat",C.FONT_SLANT_NORMAL,C.FONT_WEIGHT_BOLD)
     for ln in l[1:]:
-        c.set_font_size(size); w=c.text_extents(ln.replace('*',''))[4]; sz=size*min(1,930/max(w,1)); c.set_font_size(sz); w=c.text_extents(ln.replace('*',''))[4]
-        x=540-w/2
-        for k,p in enumerate(ln.split('*')):
-            if p: c.move_to(x,y); c.set_source_rgba(*(YEL if k%2 else WH),a); c.show_text(p); x+=c.text_extents(p)[4]
-        y+=86
+        c.set_font_size(70); w=c.text_extents(ln.replace('*',''))[4]; sz=70*min(1,940/max(w,1)); c.set_font_size(sz)
+        tot=c.text_extents(ln.replace('*',''))[4]; sp=c.text_extents(' ')[4]; x=540-tot/2; hi=False
+        for wd in ln.split():
+            if wd.startswith('*'): hi=True
+            v=wd.replace('*',''); c.set_font_size(sz); adv=c.text_extents(v)[4]; d=T-WT[n]+.05
+            if d>0:
+                k=cl(d/.17); z=(.55+.45*k)*(1+(.22 if hi else .1)*math.sin(k*math.pi)); c.set_font_size(sz*z); e=c.text_extents(v)[4]
+                c.move_to(x+adv/2-e/2,y+(1-k)*16); c.set_source_rgba(*(YEL if hi else WH),k*out); c.show_text(v)
+            if '*' in wd[1:]: hi=False
+            x+=adv+sp; n+=1
+        y+=88
 def draw(T):
     sf=C.ImageSurface(C.FORMAT_RGB24,W,H); c=C.Context(sf); c.set_source_rgb(0,0,0); c.paint(); s=S(c,T)
     i=max(i for i in range(len(SC)-1) if SC[i][0]<=T+1e-6); t0,fn=SC[i]; t1=SC[i+1][0]
     g=C.RadialGradient(540,860,0,540,860,900); g.add_color_stop_rgb(0,.055,.055,.07); g.add_color_stop_rgb(1,0,0,0); c.set_source(g); c.paint()
-    c.push_group(); c.save(); fn(s,T); c.restore(); c.pop_group_to_source()
-    c.paint_with_alpha((ez(T,t0,t0+.22) if t0 else 1)*(1-ez(T,t1-.14,t1) if t1<DUR else 1-ez(T,67.6,69.2)))
+    c.push_group(); c.save(); dx,dy=shake(T); e=1-ez(T,t0,t0+.38) if t0 else 0
+    z=1+.035*(T-t0)/(t1-t0)+.10*e; c.translate(540+dx+(70 if i%2 else -70)*e,850+dy); c.scale(z,z); c.translate(-540,-850)
+    c.save(); fn(s,T); c.restore(); extra(s,T); c.restore(); c.pop_group_to_source()
+    c.paint_with_alpha((ez(T,t0,t0+.2) if t0 else 1)*(1-ez(T,t1-.12,t1) if t1<DUR else 1-ez(T,67.6,69.2)))
     caption(s,T); return sf
 if __name__=='__main__':
     if sys.argv[1]=='frame': draw(float(sys.argv[2])).write_to_png(sys.argv[3])
