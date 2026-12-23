@@ -1,0 +1,48 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(fontes/anton-latin-400-normal.woff2)}
+@font-face{font-family:Mont;font-weight:600;src:url(fontes/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:Mont;font-weight:800;src:url(fontes/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:Kau;src:url(fontes/kaushan-script-latin-400-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;position:relative;overflow:hidden;color:#fff;font-family:Mont;background:radial-gradient(circle at 50% 50%,#0c7a40 0,#06502b 42%,#02251a 100%)}
+body>*{position:absolute}
+#gotas{inset:0;width:100%;height:100%}
+.marca{top:40px;width:100%;text-align:center;line-height:1}
+.marca small{font-weight:800;font-size:28px;margin-right:12px}
+.marca b{font:400 66px Kau}
+h1{top:126px;width:100%;text-align:center;font:400 138px/1.14 Anton;text-transform:uppercase}
+.cena{left:0;top:455px;width:1080px;height:590px;transform-origin:50% 0}
+.cena>*{position:absolute}
+.disco{left:130px;top:-5px;width:820px;height:820px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#ee2430,#b80a16)}
+.pack{left:66px;top:18px;width:700px;filter:drop-shadow(0 14px 14px #0009)}
+.bot{left:796px;top:0;height:582px;filter:drop-shadow(0 14px 14px #0009)}
+.preco{left:0;top:1024px;width:100%;height:270px;background:#fff;color:#06402a}
+.preco{z-index:1}.cena{z-index:2}.cena.fundo{z-index:0}
+.info{position:absolute;left:60px;top:56px}
+.info p{font-weight:800;font-size:33px;line-height:1.2}
+.info strong{display:block;font:400 82px/1.2 Anton;white-space:nowrap}
+.valor{position:absolute;right:56px;top:14px;color:#d8101c;font-family:Anton;display:flex;align-items:flex-start;line-height:1}
+.valor i{font-style:normal;font-size:58px;margin:34px 12px 0 0}.valor b{font-weight:400;font-size:186px;line-height:1.1}.valor u{text-decoration:none;font-size:92px;margin-top:28px}
+.cada{position:absolute;right:56px;top:207px;width:474px;text-align:center;font-weight:800;font-size:25px;line-height:44px;color:#fff;background:#06402a}
+.legal{z-index:1;background:#02251a;bottom:0;width:100%;line-height:56px;text-align:center;font-weight:600;font-size:22px}
+.story{height:1920px}
+.story .marca{top:262px}.story .marca b{font-size:76px}.story .marca small{font-size:32px}
+.story h1{top:366px;font-size:168px}
+.story .cena{top:790px;transform:scale(1.07)}
+.story .fundo{clip-path:inset(-20px 0 0 0)}.story .preco{top:1402px}
+.story .legal{z-index:1;background:#02251a;bottom:auto;top:1672px}
+</style><body>
+<svg id="gotas"><defs><radialGradient id="g" cx=".35" cy=".28"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".25" stop-color="#fff" stop-opacity=".12"/><stop offset=".75" stop-color="#012" stop-opacity=".16"/><stop offset="1" stop-color="#cfe" stop-opacity=".42"/></radialGradient></defs></svg>
+<div class="marca"><small>mercado</small><b>Prático</b></div>
+<h1>A resenha<br>tá garantida</h1>
+<div class="cena fundo"><div class="disco"></div></div>
+<div class="cena">
+<img class="pack" src="pack.png"><img class="bot" src="bot.png"></div>
+<div class="preco"><div class="info"><p>Fardo Heineken</p><strong>24 unidades</strong><p>de 250 ml</p></div>
+<div class="valor"><i>R$</i><b>149</b><u>,99</u></div>
+<div class="cada">Menos de R$ 6,25 por garrafa</div></div>
+<div class="legal">Beba com moderação. Venda proibida para menores de 18 anos.</div>
+<script>
+if(location.hash=='#story')document.body.className='story';
+let s=7,R=()=>(s=s*16807%2147483647)/2147483647,h='';for(let i=0;i<330;i++){let r=1.5+Math.pow(R(),5)*15;h+=`<ellipse cx="${R()*1080}" cy="${R()*1920}" rx="${r}" ry="${r*(1+R()*.25)}" fill="url(#g)"/>`}document.getElementById('gotas').innerHTML+=h;
+</script></body></html>
